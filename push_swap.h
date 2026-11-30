@@ -6,7 +6,7 @@
 /*   By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:42:51 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/11/30 09:23:55 by vsimonpi         ###   ########.fr       */
+/*   Updated: 2026/11/30 12:38:41 by vsimonpi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,8 @@ typedef struct s_ps
 	int		ops[OP_COUNT];
 	t_strat	strat;
 	int		bench;
+	long	inversions;
+	long	pairs;
 }	t_ps;
 
 void	sa(t_ps *ps);
@@ -75,5 +77,7 @@ int		parse_options(t_ps *ps, int argc, char **argv);
 void	build_stack(t_ps *ps, int argc, char **argv, int start);
 int		str_to_int(char *s, int *out);
 int		is_duplicate(t_ps *ps, int n);
+void	compute_disorder(t_ps *ps);
+int 	disorder_below(t_ps *ps, int percent);
 
 #endif
