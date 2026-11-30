@@ -1,0 +1,56 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/11/30 08:48:29 by vsimonpi          #+#    #+#              #
+#    Updated: 2026/11/30 08:48:48 by vsimonpi         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+NAME		= push_swap
+
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror
+
+LIBFT_DIR	= libft
+LIBFT		= $(LIBFT_DIR)/libft.a
+
+SRCS		= main.c \
+		  swap.c \
+		  push.c \
+		  rotate.c \
+		  rev_rotate.c \
+		  errors.c \
+		  options.c \
+		  check.c \
+		  parse.c \
+
+OBJS		= $(SRCS:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(LIBFT) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+
+$(LIBFT): FORCE
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR)
+
+%.o: %.c push_swap.h
+	$(CC) $(CFLAGS) -I $(LIBFT_DIR) -c $< -o $@
+
+clean:
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) clean
+	rm -f $(OBJS)
+
+fclean: clean
+	@$(MAKE) --no-print-directory -C $(LIBFT_DIR) fclean
+	rm -f $(NAME)
+
+re: fclean all
+
+FORCE:
+
+.PHONY: all clean fclean re FORCE
