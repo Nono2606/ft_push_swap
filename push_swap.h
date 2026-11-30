@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:42:51 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/11/30 12:38:41 by vsimonpi         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:41:22 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,8 @@
 
 typedef enum e_op
 {
-	OP_SA, 
-	OP_SB, 
+	OP_SA,
+	OP_SB,
 	OP_SS,
 	OP_PA,
 	OP_PB,
@@ -78,6 +78,8 @@ void	build_stack(t_ps *ps, int argc, char **argv, int start);
 int		str_to_int(char *s, int *out);
 int		is_duplicate(t_ps *ps, int n);
 void	compute_disorder(t_ps *ps);
-int 	disorder_below(t_ps *ps, int percent);
+int		disorder_below(t_ps *ps, int percent);
+int		sort_simple(t_ps *ps);
+int		sort_complex(t_ps *ps);
 
 #endif
