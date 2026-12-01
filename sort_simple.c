@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:18 by nhussene          #+#    #+#             */
-/*   Updated: 2026/11/30 13:37:28 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/01 10:52:52 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,6 @@
 */
 
 #include "push_swap.h"
-
-static int	is_sorted(t_ps *ps)
-{
-	int	i;
-
-	i = 0;
-	while (i + 1 < ps->size_a)
-	{
-		if (ps->a[i] > ps->a[i + 1])
-			return (0);
-		i++;
-	}
-	return (1);
-}
 
 static int	is_minus(t_ps *ps, int nb)
 {

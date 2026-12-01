@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:42:51 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/11/30 16:19:26 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:24:14 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,7 @@ typedef struct s_ps
 	int		nb_elems;
 	int		ops[OP_COUNT];
 	t_strat	strat;
+	t_strat	sign;
 	int		bench;
 	long	inversions;
 	long	pairs;
@@ -81,6 +82,8 @@ void	compute_disorder(t_ps *ps);
 int		disorder_below(t_ps *ps, int percent);
 int		sort_simple(t_ps *ps);
 int		sort_complex(t_ps *ps);
+int		sort_custom(t_ps *ps);
 int		*rank(t_ps *ps);
+int		is_sorted(t_ps *ps);
 
 #endif

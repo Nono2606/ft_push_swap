@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:58:25 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/11/30 08:05:38 by vsimonpi         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:21:51 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	main(int argc, char **argv)
 		return (0);
 	start = parse_options(&ps, argc, argv);
 	if (start == argc)
-		return (0);
+		ps.strat = STRAT_ADAPTIVE;
 	build_stack(&ps, argc, argv, start);
 	print_stack("a : ", ps.a, ps.size_a);
 	free_all(&ps);
