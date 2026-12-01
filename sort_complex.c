@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:02 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/01 12:10:47 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:51:35 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,6 @@ int	index_a(t_ps *ps)
 	free(ranked);
 	return (1);
 }
-
 
 int	sort_complex(t_ps *ps)
 {

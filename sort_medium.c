@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:04:57 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/01 12:05:00 by vsimonpi         ###   ########.fr       */
+/*   Updated: 2026/12/01 13:52:01 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "push_swap.h"
 
@@ -72,8 +71,10 @@ static void	bring_back(t_ps *ps)
 	}
 }
 
-void	sort_medium(t_ps *ps)
+int	sort_medium(t_ps *ps)
 {
 	push_chunks(ps);
 	bring_back(ps);
+	set_sign(ps, STRAT_MEDIUM);
+	return (1);
 }
