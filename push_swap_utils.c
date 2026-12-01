@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:20:52 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/01 09:21:13 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:08:43 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,4 +24,11 @@ int	is_sorted(t_ps *ps)
 		i++;
 	}
 	return (1);
+}
+
+void	set_sign(t_ps *ps, int strat)
+{
+	if (strat < 1 || strat > 3)
+		return ;
+	ps->sign = strat;
 }

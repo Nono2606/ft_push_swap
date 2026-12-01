@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:18 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/01 10:52:52 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:09:24 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,19 @@ static int	is_minus(t_ps *ps, int nb)
 	return (1);
 }
 
+int	fill_b(t_ps *ps)
+{
+	int	i;
+
+	i = 0;
+	while (i + 1 < ps->size_b)
+	{
+		pa(ps);
+		i++;
+	}
+	return (i);
+}
+
 int	sort_simple(t_ps *ps)
 {
 	int	*pta;
@@ -47,14 +60,8 @@ int	sort_simple(t_ps *ps)
 		else
 			ra(ps);
 	}
-	i = 0;
 	if (ps->size_b > 0)
-	{
-		while (i + 1 < ps->size_b)
-		{
-			pa(ps);
-			i++;
-		}
-	}
+		fill_b(ps);
+	set_sign(STRAT_SIMPLE);
 	return (1);
 }
