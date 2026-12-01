@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:18 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/01 12:09:24 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:42:50 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,6 @@ int	sort_simple(t_ps *ps)
 	}
 	if (ps->size_b > 0)
 		fill_b(ps);
-	set_sign(STRAT_SIMPLE);
+	set_sign(ps, STRAT_SIMPLE);
 	return (1);
 }
