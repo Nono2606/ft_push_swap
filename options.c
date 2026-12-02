@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   options.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 08:03:45 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/01 11:59:40 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:59:04 by vsimonpi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,5 @@ int	parse_options(t_ps *ps, int argc, char **argv)
 		}
 		i++;
 	}
-	if (!chosen && (i == 2 || i == 1))
-		ps->strat = STRAT_ADAPTIVE;
 	return (i);
 }

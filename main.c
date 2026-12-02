@@ -3,28 +3,56 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:58:25 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/02 11:50:35 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:02:58 by vsimonpi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	print_stack(char *name, int *s, int size)
+static int	sort_selector(t_ps *ps)
 {
+	if (disorder_below(ps, 20))
+		return (STRAT_SIMPLE);
+	if (disorder_below(ps, 50))
+		return (STRAT_MEDIUM);
+	else
+		return (STRAT_COMPLEX);
+}
+
+static void	apply_ranks(t_ps *ps)
+{
+	int	*ranked;
 	int	i;
 
-	ft_putstr_fd(name, 2);
+	ranked = rank(ps);
+	if (!ranked)
+		error_exit(ps);
 	i = 0;
-	while (i < size)
+	while (i < ps->size_a)
 	{
-		ft_putnbr_fd(s[i], 2);
-		ft_putstr_fd(" ", 2);
+		ps->a[i] = ranked[i];
 		i++;
 	}
-	ft_putstr_fd("\n", 2);
+	free(ranked);
+}
+
+static void	sort_stack(t_ps *ps)
+{
+	if (ps->strat == STRAT_ADAPTIVE)
+		set_sign(ps, sort_selector(ps));
+	else
+		set_sign(ps, ps->strat);
+	if (is_sorted(ps))
+		return ;
+	if (ps->sign == STRAT_SIMPLE)
+		sort_simple(ps);
+	else if (ps->sign == STRAT_MEDIUM)
+		sort_medium(ps);
+	else
+		sort_complex(ps);
 }
 
 static int	selected_sort(t_ps *ps)
@@ -53,8 +81,11 @@ int	main(int argc, char **argv)
 	if (start == argc)
 		return (0);
 	build_stack(&ps, argc, argv, start);
-	selected_sort(&ps);
-	print_stack("a : ", ps.a, ps.size_a);
+	compute_disorder(&ps);
+	apply_ranks(&ps);
+	sort_stack(&ps);
+	if (ps.bench)
+		print_bench(&ps);
 	free_all(&ps);
 	return (0);
 }
