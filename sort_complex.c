@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:02 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/01 13:51:35 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:38:19 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static int	is_max(t_ps *ps)
 	i = 0;
 	while (m)
 	{
-		m >> 1;
+		m = m >> 1;
 		i++;
 	}
 	return (m);

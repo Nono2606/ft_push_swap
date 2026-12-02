@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+         #
+#    By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 08:48:29 by vsimonpi          #+#    #+#              #
-#    Updated: 2026/11/30 08:48:48 by vsimonpi         ###   ########.fr        #
+#    Updated: 2026/12/02 11:33:12 by nhussene         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,13 @@ SRCS		= main.c \
 		  options.c \
 		  check.c \
 		  parse.c \
+		  disorder.c \
+		  push_swap_utils.c \
+		  rank.c \
+		  sort_complex.c \
+		  sort_custom_adaptative.c \
+		  sort_medium.c \
+		  sort_simple.c \
 
 OBJS		= $(SRCS:.c=.o)
 

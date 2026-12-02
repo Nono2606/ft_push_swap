@@ -6,12 +6,12 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:58:25 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/01 11:21:51 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:30:35 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
+/*
 static void	print_stack(char *name, int *s, int size)
 {
 	int	i;
@@ -25,6 +25,20 @@ static void	print_stack(char *name, int *s, int size)
 		i++;
 	}
 	ft_putstr_fd("\n", 2);
+}*/
+
+static int	selected_sort(t_ps *ps)
+{
+	if (ps->strat == STRAT_SIMPLE)
+		return (sort_simple(ps));
+	else if (ps->strat == STRAT_MEDIUM)
+		return (sort_medium(ps));
+	else if (ps->strat == STRAT_COMPLEX)
+		return (sort_complex(ps));
+	else if (ps->strat == STRAT_ADAPTIVE)
+		return (sort_custom(ps));
+	else
+		return (-1);
 }
 
 int	main(int argc, char **argv)
@@ -37,9 +51,10 @@ int	main(int argc, char **argv)
 		return (0);
 	start = parse_options(&ps, argc, argv);
 	if (start == argc)
-		ps.strat = STRAT_ADAPTIVE;
+		return (0);
 	build_stack(&ps, argc, argv, start);
-	print_stack("a : ", ps.a, ps.size_a);
+	selected_sort(&ps);
+	//print_stack("a : ", ps.a, ps.size_a);
 	free_all(&ps);
 	return (0);
 }
