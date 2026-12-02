@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:02 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/02 11:38:19 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/02 12:45:10 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 static int	is_max(t_ps *ps)
 {
@@ -35,49 +36,28 @@ static int	is_max(t_ps *ps)
 		m = m >> 1;
 		i++;
 	}
-	return (m);
+	return (i);
 }
 
-void	fill_a(t_ps *ps)
+static void	fill_a(t_ps *ps)
 {
-	int	i;
-
-	i = 0;
-	while (i++ < ps->size_b)
+	while (ps->size_b)
 		pa(ps);
 }
 
-void	fill_b(t_ps *ps, int bit)
+static void	fill_b(t_ps *ps, int bit, int size)
 {
 	int	i;
 
 	i = 0;
-	while (i < ps->size_a)
+	while (i < size)
 	{
 		if ((ps->a[0] >> bit) & 1)
-			sa(ps);
+			ra(ps);
 		else
-			rb(ps);
+			pb(ps);
 		i++;
 	}
-}
-
-int	index_a(t_ps *ps)
-{
-	int	*ranked;
-	int	i;
-
-	ranked = rank(ps);
-	if (!ranked)
-		return (0);
-	i = 0;
-	while (i < ps->size_a)
-	{
-		ps->a[i] = ranked[i];
-		i++;
-	}
-	free(ranked);
-	return (1);
 }
 
 int	sort_complex(t_ps *ps)
@@ -89,9 +69,9 @@ int	sort_complex(t_ps *ps)
 		return (0);
 	i = is_max(ps);
 	bit = 0;
-	while (i != 0 || is_sorted(ps))
+	while (i != 0 || !is_sorted(ps))
 	{
-		fill_b(ps, bit++);
+		fill_b(ps, bit++, ps->size_a);
 		fill_a(ps);
 		i--;
 	}

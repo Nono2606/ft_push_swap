@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:18 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/02 11:39:25 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:55:01 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int	fill_b(t_ps *ps)
 	int	i;
 
 	i = 0;
-	while (i + 1 < ps->size_b)
+	while (ps->size_b)
 	{
 		pa(ps);
 		i++;
