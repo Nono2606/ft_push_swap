@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:58:25 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/02 11:30:35 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/02 11:44:30 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static void	print_stack(char *name, int *s, int size)
 		i++;
 	}
 	ft_putstr_fd("\n", 2);
+	//print_stack("a : ", ps.a, ps.size_a);
 }*/
 
 static int	selected_sort(t_ps *ps)
@@ -54,7 +55,6 @@ int	main(int argc, char **argv)
 		return (0);
 	build_stack(&ps, argc, argv, start);
 	selected_sort(&ps);
-	//print_stack("a : ", ps.a, ps.size_a);
 	free_all(&ps);
 	return (0);
 }
