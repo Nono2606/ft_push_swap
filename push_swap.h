@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:42:51 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/02 12:39:20 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/03 09:26:18 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,11 +82,11 @@ void	compute_disorder(t_ps *ps);
 int		disorder_below(t_ps *ps, int percent);
 int		sort_simple(t_ps *ps);
 int		sort_complex(t_ps *ps);
-int		sort_custom(t_ps *ps);
 int		sort_medium(t_ps *ps);
 int		*rank(t_ps *ps);
 int		is_sorted(t_ps *ps);
 void	set_sign(t_ps *ps, int strat);
 int		index_a(t_ps *ps);
+void	print_bench(t_ps *ps);
 
 #endif

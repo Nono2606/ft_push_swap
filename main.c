@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vsimonpi <vsimonpi@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 07:58:25 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/02 13:02:58 by vsimonpi         ###   ########.fr       */
+/*   Updated: 2026/12/03 09:19:28 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,20 +53,6 @@ static void	sort_stack(t_ps *ps)
 		sort_medium(ps);
 	else
 		sort_complex(ps);
-}
-
-static int	selected_sort(t_ps *ps)
-{
-	if (ps->strat == STRAT_SIMPLE)
-		return (sort_simple(ps));
-	else if (ps->strat == STRAT_MEDIUM)
-		return (sort_medium(ps));
-	else if (ps->strat == STRAT_COMPLEX)
-		return (sort_complex(ps));
-	else if (ps->strat == STRAT_ADAPTIVE)
-		return (sort_custom(ps));
-	else
-		return (-1);
 }
 
 int	main(int argc, char **argv)

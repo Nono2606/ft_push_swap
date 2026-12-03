@@ -6,7 +6,7 @@
 #    By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 08:48:29 by vsimonpi          #+#    #+#              #
-#    Updated: 2026/12/02 11:33:12 by nhussene         ###   ########.fr        #
+#    Updated: 2026/12/03 09:32:16 by nhussene         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,9 +31,9 @@ SRCS		= main.c \
 		  push_swap_utils.c \
 		  rank.c \
 		  sort_complex.c \
-		  sort_custom_adaptative.c \
 		  sort_medium.c \
 		  sort_simple.c \
+		  bench.c \
 
 OBJS		= $(SRCS:.c=.o)
 
