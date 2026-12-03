@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:02 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/03 10:50:38 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:43:51 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,28 +15,18 @@
 */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-static int	is_max(t_ps *ps)
+static int	max_bits(int nbr)
 {
-	int	i;
-	int	m;
+	int	bits;
 
-	i = 1;
-	m = ps->a[0];
-	while (i < ps->size_a)
+	bits = 0;
+	while (nbr > 0)
 	{
-		if (m < ps->a[i])
-			m = ps->a[i];
-		i++;
+		nbr = nbr >> 1;
+		bits++;
 	}
-	i = 0;
-	while (m)
-	{
-		m = m >> 1;
-		i++;
-	}
-	return (i);
+	return (bits);
 }
 
 static void	fill_b(t_ps *ps, int bit, int size)
@@ -57,16 +47,18 @@ static void	fill_b(t_ps *ps, int bit, int size)
 int	sort_complex(t_ps *ps)
 {
 	int	i;
-	int	bit;
+	int	a_bits;
 
-	i = is_max(ps);
-	bit = 0;
-	while (i != 0 || !is_sorted(ps))
+	i = 0;
+	a_bits = max_bits(ps->size_a - 1);
+	while (i < a_bits)
 	{
-		fill_b(ps, bit++, ps->size_a);
+		fill_b(ps, i, ps->size_a);
 		while (ps->size_b)
 			pa(ps);
-		i--;
+		if (is_sorted(ps))
+			break ;
+		i++;
 	}
 	return (1);
 }

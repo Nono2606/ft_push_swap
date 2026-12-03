@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:18 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/03 10:39:04 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:28:35 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,35 +16,37 @@
 
 #include "push_swap.h"
 
-static int	is_min(t_ps *ps, int nb)
+static int	get_min(t_ps *ps)
 {
 	int	i;
+	int	m;
 
 	i = 0;
-	while (i + 1 < ps->size_a)
+	m = ps->a[i++];
+	while (i < ps->size_a)
 	{
-		if (nb > ps->a[i])
-			return (0);
+		if (m > ps->a[i])
+			m = ps->a[i];
 		i++;
 	}
-	return (1);
+	return (m);
 }
 
 int	sort_simple(t_ps *ps)
 {
 	int	*pta;
+	int	smallest_nbr;
 
-	if (!ps)
-		return (0);
 	pta = (*ps).a;
 	while (!is_sorted(ps))
 	{
-		if (is_min(ps, pta[0]))
+		smallest_nbr = get_min(ps);
+		if (pta[0] == smallest_nbr)
 			pb(ps);
-		if (pta[0] > pta[1])
-			sa(ps);
-		else
+		else if (find_pos(pta, ps->size_a, smallest_nbr) <= ps->size_a / 2)
 			ra(ps);
+		else
+			rra(ps);
 	}
 	while (ps->size_b)
 		pa(ps);

@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:04:57 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/01 13:52:01 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:23:06 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,16 +42,6 @@ static void	push_chunks(t_ps *ps)
 		else
 			ra(ps);
 	}
-}
-
-static int	find_pos(int *s, int size, int value)
-{
-	int	i;
-
-	i = 0;
-	while (i < size && s[i] != value)
-		i++;
-	return (i);
 }
 
 static void	bring_back(t_ps *ps)

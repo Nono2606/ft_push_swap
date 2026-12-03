@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:20:52 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/03 10:00:04 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:22:45 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,16 @@ int	is_sorted(t_ps *ps)
 		i++;
 	}
 	return (1);
+}
+
+int	find_pos(int *s, int size, int value)
+{
+	int	i;
+
+	i = 0;
+	while (i < size && s[i] != value)
+		i++;
+	return (i);
 }
 
 void	set_sign(t_ps *ps, int strat)
