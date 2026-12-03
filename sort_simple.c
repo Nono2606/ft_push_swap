@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:18 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/03 12:28:35 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:31:06 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,8 @@ int	sort_simple(t_ps *ps)
 	int	*pta;
 	int	smallest_nbr;
 
+	if (is_small_sort(ps))
+		return (1);
 	pta = (*ps).a;
 	while (!is_sorted(ps))
 	{

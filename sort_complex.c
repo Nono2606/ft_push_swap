@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 13:37:02 by nhussene          #+#    #+#             */
-/*   Updated: 2026/12/03 12:43:51 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/03 13:30:57 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@ int	sort_complex(t_ps *ps)
 	int	i;
 	int	a_bits;
 
+	if (is_small_sort(ps))
+		return (1);
 	i = 0;
 	a_bits = max_bits(ps->size_a - 1);
 	while (i < a_bits)
