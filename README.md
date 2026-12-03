@@ -137,10 +137,45 @@ La passe est stable, donc après la dernière passe `a` est triée.
 
 ### Medium (`--medium`, O(n√n))
 
-> **À compléter** : décrire l'algorithme choisi (par exemple tri par chunks de
-> taille ~√n : on envoie dans `b` les éléments d'un chunk de rangs, puis on
-> remonte à chaque fois le maximum de `b`), la justification et l'argument de
-> complexité (nombre de chunks, coût de chaque chunk, borne totale, espace).
+Tri par **paquets de rangs** (chunks), en deux phases.
+
+**Taille d'un paquet** : `k = 2 × ⌈√n⌉`, calculée sans `sqrt` (on cherche le
+plus petit `c` tel que `c × c ≥ n`). Cela donne des paquets de 20 pour 100
+nombres et de 46 pour 500. Nous avons mesuré `√n`, `2√n` et `3√n` :
+
+| Taille des paquets | 100 nombres (moyenne) | 500 nombres (moyenne) |
+|--------------------|-----------------------|-----------------------|
+| √n | 787 | 7425 |
+| **2√n** (retenu) | **645** | **5779** |
+| 3√n | 645 | 5806 |
+
+**Phase 1 : vider `a` dans `b`, paquet par paquet.** On regarde le sommet de
+`a` :
+
+- s'il appartient au paquet en cours (rang `< limite`), `pb` ; s'il est dans la
+  petite moitié du paquet (rang `< limite - k/2`), `rb` l'envoie en bas de `b` ;
+- sinon, `ra` pour passer au suivant.
+
+Quand `b` contient tout le paquet, la limite avance de `k`. À la fin, `b` est
+« pseudo-trié » : les grands rangs de chaque paquet sont vers le haut, les
+petits vers le bas, donc le maximum restant est toujours proche d'un bord de
+`b`. Sans ce `rb`, il faudrait environ 1 500 opérations de plus pour 500
+nombres.
+
+**Phase 2 : tout ramener dans `a`.** Grâce aux rangs, le maximum de `b` vaut
+toujours `size_b - 1`. On cherche sa position, on le monte au sommet par le
+chemin le plus court (`rb` s'il est dans la moitié haute, `rrb` sinon), puis
+`pa`. On ramène toujours le plus grand restant, donc `a` se reconstruit triée.
+
+- **Argument de complexité** : il y a `n / k ≈ √n / 2` paquets. Pour chaque
+  paquet, tous ses éléments sont trouvés en au plus un tour complet de `a`
+  (au plus n `ra`), soit au plus `(n / k) × n = O(n√n)` rotations, plus au plus
+  2 opérations (`pb`, `rb`) par élément. En phase 2, chaque maximum est situé
+  dans la zone de son paquet, près d'un bord : il faut de l'ordre de k
+  rotations, plus un `pa`, soit environ `n × k = O(n√n)`. Total : **O(n√n)**.
+- **Espace** : O(n) pour la pile `b`, O(1) en plus.
+- **Mesures** (listes aléatoires, `--medium`) : 100 nombres, moyenne 646 et
+  maximum 687 ; 500 nombres, moyenne 5 786 et maximum 5 997.
 
 ### Adaptive (`--adaptive`, par défaut)
 
@@ -150,14 +185,44 @@ seuils imposés par le sujet :
 | Désordre | Régime | Méthode utilisée | Borne |
 |----------|--------|------------------|-------|
 | < 0,2 | Faible | *à compléter* (ex. tri par sélection) | O(n²) |
-| 0,2 ≤ d < 0,5 | Moyen | *à compléter* (ex. chunks) | O(n√n) |
+| 0,2 ≤ d < 0,5 | Moyen | medium chunk| O(n√n) |
 | ≥ 0,5 | Élevé | *à compléter* (ex. radix) | O(n log n) |
 
-> **À compléter** : justification des seuils (pourquoi 0,2 et 0,5 conviennent
-> à nos algorithmes, éventuellement avec des mesures du `--bench`), techniques
-> internes de chaque régime et argument de complexité en temps et en espace.
-> Mentionner aussi les cas particuliers (pile déjà triée, tris dédiés pour 3 et
-> 5 éléments) s'ils sont utilisés.
+**Fonctionnement.** Le désordre est calculé juste après le parsing, avant
+toute opération. La fonction `sort_stack` choisit alors la méthode :
+
+1. avec une option forcée (`--simple`, `--medium`, `--complex`), la méthode
+   est celle demandée ;
+2. en Adaptive, `sort_selector` compare le désordre aux seuils, en entiers
+   (`inversions × 100 < seuil × paires`) ;
+3. le choix est rangé dans le champ `sign` **avant** de vérifier si la pile
+   est déjà triée, pour que le bench affiche toujours la bonne complexité ;
+4. si la pile est déjà triée, aucune opération n'est affichée ;
+5. sinon, la méthode choisie est lancée.
+
+**Pourquoi ces méthodes pour ces seuils.**
+
+- **Désordre faible (< 0,2)** : la pile est presque triée. Pour le tri par
+  sélection, le minimum se trouve alors le plus souvent au sommet ou tout
+  près : il y a peu de rotations, et le coût se rapproche de `2n` (n `pb` puis
+  n `pa`). La borne reste O(n²) dans le pire cas.
+- **Désordre moyen (0,2 à 0,5)** : la sélection ferait trop de rotations, mais
+  le désordre n'est pas maximal. Les chunks donnent un bon compromis en
+  O(n√n).
+- **Désordre élevé (≥ 0,5)** : le radix coûte toujours au plus `2n⌈log₂ n⌉`
+  opérations, quel que soit le désordre. C'est la méthode la plus sûre quand la
+  pile est très mélangée.
+
+**Complexité de l'aiguillage** : O(n²) en temps pour le calcul du désordre
+(sans aucune opération push_swap), O(1) en espace ; la complexité en
+opérations est celle de la méthode choisie.
+
+**Cas particuliers** :
+
+- pile déjà triée : 0 opération (le bench s'affiche quand même) ;
+- un seul nombre : 0 paire, donc un désordre de 0 et 0 opération ;
+- options sans nombre (`./push_swap --bench`) : rien n'est affiché.
+
 
 ## Performances visées
 
@@ -166,7 +231,7 @@ seuils imposés par le sujet :
 | 100 nombres aléatoires | < 2000 | < 1500 | < 700 |
 | 500 nombres aléatoires | < 12000 | < 8000 | < 5500 |
 
-*Résultats mesurés (à compléter) :*
+*Résultats mesurés :*
 
 | Resultat | 3 nombres | 5 nombres | 100 nombres | 500 nombres |
 |-----------|-------------|-------------|-------------|-------------|
@@ -184,15 +249,12 @@ seuils imposés par le sujet :
 └── *.c      # parsing, opérations, désordre, rangs, stratégies
 ```
 
-> À adapter aux fichiers réels du dépôt.
-
 ## Contributions
 
 | Membre | Contributions |
 |--------|---------------|
 | nhussene | *rank.c, sort_simple.c, sort_complex.c, push_swap_utils, ainsi que la verification et la relecture des scripts fait par vsimonpi. Norminette ainsi que les tests ont princpalement etait fait par moi* |
-| vsimonpi | *à compléter* |
-
+| vsimonpi | les 11 opérations (swap.c, push.c, rotate.c, rev_rotate.c), le parsing et la gestion des erreurs (errors.c, options.c, check.c, parse.c), disorder.c, sort_medium.c, bench.c.
 ## Resources
 
 - Sujet du projet push_swap (cursus 42)
