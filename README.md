@@ -4,53 +4,52 @@
 
 ## Description
 
-**push_swap** trie une pile d'entiers en utilisant deux piles, `a` et `b`, et
-un jeu d'opérations limité. Le programme affiche sur la sortie standard la
-plus petite liste d'opérations qu'il trouve pour que `a` soit triée en ordre
-croissant (le plus petit nombre au sommet), `b` étant vide au départ et à la
-fin.
+**push_swap** sorts a stack of integers using two stacks, `a` and `b`, and a
+limited set of operations. The program prints to standard output the shortest
+list of operations it can find so that `a` ends up sorted in ascending order
+(smallest number on top), with `b` empty at the start and at the end.
 
-L'objectif pédagogique est de découvrir la **complexité algorithmique**, mesurée
-ici en **nombre d'opérations push_swap générées** (et non en complexité d'un
-tri classique sur tableau). Le binaire embarque quatre stratégies :
+The goal of the project is to discover **algorithmic complexity**, measured
+here in **number of push_swap operations generated** (not the complexity of a
+classical array-based sort). The binary embeds four strategies:
 
-| Stratégie | Option | Complexité (en opérations) |
-|-----------|--------|----------------------------|
+| Strategy | Option | Complexity (in operations) |
+|----------|--------|----------------------------|
 | Simple | `--simple` | O(n²) |
 | Medium | `--medium` | O(n√n) |
 | Complex | `--complex` | O(n log n) |
-| Adaptive (par défaut) | `--adaptive` | choisie selon le désordre |
+| Adaptive (default) | `--adaptive` | chosen according to the disorder |
 
-### Les opérations
+### Operations
 
-| Opération | Effet |
-|-----------|-------|
-| `sa` / `sb` / `ss` | Échange les deux premiers éléments de `a` / `b` / des deux piles |
-| `pa` | Prend le sommet de `b` et le met au sommet de `a` |
-| `pb` | Prend le sommet de `a` et le met au sommet de `b` |
-| `ra` / `rb` / `rr` | Rotation vers le haut (le premier devient le dernier) |
-| `rra` / `rrb` / `rrr` | Rotation vers le bas (le dernier devient le premier) |
+| Operation | Effect |
+|-----------|--------|
+| `sa` / `sb` / `ss` | Swap the first two elements of `a` / `b` / both stacks |
+| `pa` | Take the top of `b` and put it on top of `a` |
+| `pb` | Take the top of `a` and put it on top of `b` |
+| `ra` / `rb` / `rr` | Rotate up (the first element becomes the last) |
+| `rra` / `rrb` / `rrr` | Rotate down (the last element becomes the first) |
 
 ## Instructions
 
 ### Compilation
 
 ```bash
-make         # compile ./push_swap (cc -Wall -Wextra -Werror, sans relink)
-make clean   # supprime les fichiers objets
-make fclean  # supprime les objets et l'exécutable
-make re      # recompile entièrement
+make         # builds ./push_swap (cc -Wall -Wextra -Werror, no relink)
+make clean   # removes object files
+make fclean  # removes object files and the executable
+make re      # full rebuild
 ```
 
-La libft est copiée dans le dossier `libft/` et compilée par le Makefile.
+The libft is copied into the `libft/` folder and built by the Makefile.
 
-### Exécution
+### Execution
 
 ```bash
-./push_swap [--simple | --medium | --complex | --adaptive] [--bench] <entiers...>
+./push_swap [--simple | --medium | --complex | --adaptive] [--bench] <integers...>
 ```
 
-Le premier argument est le sommet de la pile `a`. Exemples :
+The first argument is the top of stack `a`. Examples:
 
 ```bash
 ./push_swap 2 1 3 6 5 8
@@ -59,17 +58,17 @@ ARG="4 67 3 87 23"; ./push_swap --complex $ARG | ./checker_linux $ARG
 ./push_swap --bench $ARG 2> bench.txt | ./checker_linux $ARG
 ```
 
-Comportement :
+Behavior:
 
-- sans argument, rien n'est affiché ;
-- en cas d'erreur (argument non entier, hors limites d'un `int`, doublon),
-  le programme affiche `Error` suivi d'un `\n` sur la **sortie d'erreur** ;
-- sans sélecteur, la stratégie `--adaptive` est utilisée ;
-- chaque sélecteur fonctionne pour toute taille d'entrée et tout désordre.
+- with no arguments, nothing is displayed;
+- on error (non-integer argument, value outside the `int` range, duplicate),
+  the program prints `Error` followed by a `\n` on the **standard error**;
+- without a selector, the `--adaptive` strategy is used;
+- every selector works for any input size and any disorder.
 
-### Mode benchmark (`--bench`)
+### Benchmark mode (`--bench`)
 
-Écrit sur **stderr** uniquement, après le tri :
+Written to **stderr** only, after sorting:
 
 ```
 [bench] disorder: 49.93%
@@ -79,192 +78,190 @@ Comportement :
 [bench] ra: 4840 rb: 1098 rr: 0 rra: 0 rrb: 1059 rrr: 0
 ```
 
-## Algorithmes
+## Algorithms
 
-### Mesure du désordre
+### Disorder metric
 
-Mesuré **avant toute opération** :
+Measured **before any move**:
 
 ```
-désordre = inversions / paires
-inversions = nombre de paires (i < j) avec a[i] > a[j]
-paires     = n(n-1)/2
+disorder   = inversions / pairs
+inversions = number of pairs (i < j) with a[i] > a[j]
+pairs      = n(n-1)/2
 ```
 
-0 = pile triée, 1 = pile inversée. Le calcul est en O(n²) en temps (hors
-opérations push_swap) et O(1) en espace. Les comparaisons avec les seuils
-sont faites en **entiers** (`inversions * 100 < pourcentage * paires`), ce qui
-évite toute erreur d'arrondi liée aux flottants ; l'affichage en pourcentage à
-deux décimales est lui aussi calculé en entiers.
+0 = sorted stack, 1 = reversed stack. The computation takes O(n²) time (not
+counting push_swap operations) and O(1) space. Comparisons against the
+thresholds are done with **integers** (`inversions * 100 < percent * pairs`),
+which avoids any rounding error caused by floating-point numbers; the
+percentage displayed with two decimals is also computed with integers.
 
-### Indexation par rangs
+### Rank indexing
 
-Avant les tris, chaque valeur est remplacée par son **rang** (0 pour le plus
-petit, n-1 pour le plus grand), calculé en O(n²) avec un tableau temporaire
-(les rangs ne peuvent pas être écrits en place, sinon les comparaisons
-suivantes seraient faussées). Les rangs conservent l'ordre relatif des
-valeurs : trier les rangs revient à trier les valeurs d'origine, et la sortie
-(la liste d'opérations) est la même. Cela permet aussi d'utiliser des
-opérations bit à bit (radix) sans se soucier des nombres négatifs.
+Before sorting, each value is replaced by its **rank** (0 for the smallest,
+n-1 for the largest), computed in O(n²) using a temporary array (ranks cannot
+be written in place, otherwise the following comparisons would be wrong).
+Ranks preserve the relative order of the values: sorting the ranks is the
+same as sorting the original values, and the output (the list of operations)
+is identical. It also allows bitwise operations (radix) without worrying about
+negative numbers.
 
-### Simple : tri par sélection (`--simple`, O(n²))
+### Simple: selection sort (`--simple`, O(n²))
 
-À chaque tour, on cherche le minimum de `a` et sa position, on le monte au
-sommet avec `ra` ou `rra` (le sens le plus court, selon que la position est
-avant ou après la moitié), puis `pb`. Quand `a` est triée, on remonte tout `b`
-avec `pa`. Les minimums sont poussés dans l'ordre croissant, donc le dernier
-poussé (le plus grand de `b`) est le premier remonté, et chaque `pa` le place
-au-dessus : `a` finit croissante.
+At each round, we find the minimum of `a` and its position, bring it to the top
+with `ra` or `rra` (the shortest direction, depending on whether its position
+is before or after the middle), then `pb`. Once `a` is sorted, everything in
+`b` is brought back with `pa`. The minimums are pushed in ascending order, so
+the last one pushed (the largest in `b`) is the first one brought back, and
+each `pa` places it on top: `a` ends up ascending.
 
-- **Argument de complexité** : n tours, chacun coûtant au plus n/2 rotations
-  plus 1 `pb`, puis n `pa` : au plus ~n²/2 + 2n opérations, soit O(n²).
-- **Espace** : O(n) (la pile `b` peut contenir jusqu'à n éléments).
+- **Complexity argument**: n rounds, each costing at most n/2 rotations plus
+  1 `pb`, then n `pa`: at most ~n²/2 + 2n operations, i.e. O(n²).
+- **Space**: O(n) (stack `b` can hold up to n elements).
 
-### Complex : radix LSD binaire (`--complex`, O(n log n))
+### Complex: binary LSD radix sort (`--complex`, O(n log n))
 
-Sur les rangs, pour chaque bit de 0 à `max_bits - 1` (où `max_bits` est le
-nombre de bits de `n - 1`) :
+On the ranks, for each bit from 0 to `max_bits - 1` (where `max_bits` is the
+number of bits of `n - 1`):
 
-1. on parcourt exactement les éléments présents au début de la passe : bit à
-   `1` → `ra` (reste dans `a`), bit à `0` → `pb` ;
-2. on remonte tout `b` avec `pa`.
+1. we go through exactly the elements present at the start of the pass: bit
+   equal to `1` → `ra` (stays in `a`), bit equal to `0` → `pb`;
+2. everything in `b` is brought back with `pa`.
 
-La passe est stable, donc après la dernière passe `a` est triée.
+Each pass is stable, so after the last pass `a` is sorted.
 
-- **Argument de complexité** : `⌈log₂ n⌉` passes, chacune coûtant au plus
-  n (`ra`/`pb`) + n (`pa`) opérations : au plus 2n⌈log₂ n⌉, soit O(n log n).
-- **Espace** : O(n).
+- **Complexity argument**: `⌈log₂ n⌉` passes, each costing at most n
+  (`ra`/`pb`) + n (`pa`) operations: at most 2n⌈log₂ n⌉, i.e. O(n log n).
+- **Space**: O(n).
 
-### Medium (`--medium`, O(n√n))
+### Medium: chunk-based sort (`--medium`, O(n√n))
 
-Tri par **paquets de rangs** (chunks), en deux phases.
+Sorting by **rank chunks**, in two phases.
 
-**Taille d'un paquet** : `k = 2 × ⌈√n⌉`, calculée sans `sqrt` (on cherche le
-plus petit `c` tel que `c × c ≥ n`). Cela donne des paquets de 20 pour 100
-nombres et de 46 pour 500. Nous avons mesuré `√n`, `2√n` et `3√n` :
+**Chunk size**: `k = 2 × ⌈√n⌉`, computed without `sqrt` (we look for the
+smallest `c` such that `c × c ≥ n`). This gives chunks of 20 for 100 numbers
+and 46 for 500 numbers. We measured `√n`, `2√n` and `3√n`:
 
-| Taille des paquets | 100 nombres (moyenne) | 500 nombres (moyenne) |
-|--------------------|-----------------------|-----------------------|
+| Chunk size | 100 numbers (average) | 500 numbers (average) |
+|------------|-----------------------|-----------------------|
 | √n | 787 | 7425 |
-| **2√n** (retenu) | **645** | **5779** |
+| **2√n** (chosen) | **645** | **5779** |
 | 3√n | 645 | 5806 |
 
-**Phase 1 : vider `a` dans `b`, paquet par paquet.** On regarde le sommet de
-`a` :
+**Phase 1: empty `a` into `b`, chunk by chunk.** We look at the top of `a`:
 
-- s'il appartient au paquet en cours (rang `< limite`), `pb` ; s'il est dans la
-  petite moitié du paquet (rang `< limite - k/2`), `rb` l'envoie en bas de `b` ;
-- sinon, `ra` pour passer au suivant.
+- if it belongs to the current chunk (rank `< limit`), `pb`; if it is in the
+  lower half of the chunk (rank `< limit - k/2`), `rb` sends it to the bottom
+  of `b`;
+- otherwise, `ra` to move on to the next one.
 
-Quand `b` contient tout le paquet, la limite avance de `k`. À la fin, `b` est
-« pseudo-trié » : les grands rangs de chaque paquet sont vers le haut, les
-petits vers le bas, donc le maximum restant est toujours proche d'un bord de
-`b`. Sans ce `rb`, il faudrait environ 1 500 opérations de plus pour 500
-nombres.
+Once `b` holds the whole chunk, the limit moves forward by `k`. At the end, `b`
+is "pseudo-sorted": the large ranks of each chunk are near the top and the
+small ones near the bottom, so the remaining maximum is always close to one end
+of `b`. Without this `rb`, about 1,500 more operations would be needed for 500
+numbers.
 
-**Phase 2 : tout ramener dans `a`.** Grâce aux rangs, le maximum de `b` vaut
-toujours `size_b - 1`. On cherche sa position, on le monte au sommet par le
-chemin le plus court (`rb` s'il est dans la moitié haute, `rrb` sinon), puis
-`pa`. On ramène toujours le plus grand restant, donc `a` se reconstruit triée.
+**Phase 2: bring everything back into `a`.** Thanks to the ranks, the maximum
+of `b` is always `size_b - 1`. We find its position, bring it to the top by the
+shortest path (`rb` if it is in the upper half, `rrb` otherwise), then `pa`. We
+always bring back the largest remaining element, so `a` is rebuilt sorted.
 
-- **Argument de complexité** : il y a `n / k ≈ √n / 2` paquets. Pour chaque
-  paquet, tous ses éléments sont trouvés en au plus un tour complet de `a`
-  (au plus n `ra`), soit au plus `(n / k) × n = O(n√n)` rotations, plus au plus
-  2 opérations (`pb`, `rb`) par élément. En phase 2, chaque maximum est situé
-  dans la zone de son paquet, près d'un bord : il faut de l'ordre de k
-  rotations, plus un `pa`, soit environ `n × k = O(n√n)`. Total : **O(n√n)**.
-- **Espace** : O(n) pour la pile `b`, O(1) en plus.
-- **Mesures** (listes aléatoires, `--medium`) : 100 nombres, moyenne 646 et
-  maximum 687 ; 500 nombres, moyenne 5 786 et maximum 5 997.
+- **Complexity argument**: there are `n / k ≈ √n / 2` chunks. For each chunk,
+  all its elements are found within at most one full turn of `a` (at most n
+  `ra`), i.e. at most `(n / k) × n = O(n√n)` rotations, plus at most 2
+  operations (`pb`, `rb`) per element. In phase 2, each maximum is located in
+  the zone of its chunk, near an edge: about k rotations are needed, plus one
+  `pa`, i.e. roughly `n × k = O(n√n)`. Total: **O(n√n)**.
+- **Space**: O(n) for stack `b`, O(1) extra.
+- **Measurements** (random lists, `--medium`): 100 numbers, average 646 and
+  maximum 687; 500 numbers, average 5,786 and maximum 5,997.
 
-### Adaptive (`--adaptive`, par défaut)
+### Adaptive (`--adaptive`, default)
 
-La stratégie est choisie d'après le désordre mesuré au départ, avec les
-seuils imposés par le sujet :
+The strategy is chosen from the disorder measured at the start, using the
+thresholds required by the subject:
 
-| Désordre | Régime | Méthode utilisée | Borne |
-|----------|--------|------------------|-------|
-| < 0,2 | Faible | *à compléter* (ex. tri par sélection) | O(n²) |
-| 0,2 ≤ d < 0,5 | Moyen | medium chunk| O(n√n) |
-| ≥ 0,5 | Élevé | *à compléter* (ex. radix) | O(n log n) |
+| Disorder | Regime | Method used | Bound |
+|----------|--------|-------------|-------|
+| < 0.2 | Low | selection sort | O(n²) |
+| 0.2 ≤ d < 0.5 | Medium | chunk-based sort | O(n√n) |
+| ≥ 0.5 | High | radix sort | O(n log n) |
 
-**Fonctionnement.** Le désordre est calculé juste après le parsing, avant
-toute opération. La fonction `sort_stack` choisit alors la méthode :
+**How it works.** The disorder is computed right after parsing, before any
+operation. The `sort_stack` function then chooses the method:
 
-1. avec une option forcée (`--simple`, `--medium`, `--complex`), la méthode
-   est celle demandée ;
-2. en Adaptive, `sort_selector` compare le désordre aux seuils, en entiers
-   (`inversions × 100 < seuil × paires`) ;
-3. le choix est rangé dans le champ `sign` **avant** de vérifier si la pile
-   est déjà triée, pour que le bench affiche toujours la bonne complexité ;
-4. si la pile est déjà triée, aucune opération n'est affichée ;
-5. sinon, la méthode choisie est lancée.
+1. with a forced option (`--simple`, `--medium`, `--complex`), the method is
+   the one requested;
+2. in Adaptive mode, `sort_selector` compares the disorder to the thresholds,
+   using integers (`inversions × 100 < threshold × pairs`);
+3. the choice is stored in the `sign` field **before** checking whether the
+   stack is already sorted, so that the benchmark always shows the right
+   complexity;
+4. if the stack is already sorted, no operation is printed;
+5. otherwise, the chosen method is run.
 
-**Pourquoi ces méthodes pour ces seuils.**
+**Why these methods for these thresholds.**
 
-- **Désordre faible (< 0,2)** : la pile est presque triée. Pour le tri par
-  sélection, le minimum se trouve alors le plus souvent au sommet ou tout
-  près : il y a peu de rotations, et le coût se rapproche de `2n` (n `pb` puis
-  n `pa`). La borne reste O(n²) dans le pire cas.
-- **Désordre moyen (0,2 à 0,5)** : la sélection ferait trop de rotations, mais
-  le désordre n'est pas maximal. Les chunks donnent un bon compromis en
-  O(n√n).
-- **Désordre élevé (≥ 0,5)** : le radix coûte toujours au plus `2n⌈log₂ n⌉`
-  opérations, quel que soit le désordre. C'est la méthode la plus sûre quand la
-  pile est très mélangée.
+- **Low disorder (< 0.2)**: the stack is almost sorted. With selection sort,
+  the minimum is then most often at the top or very close to it: there are few
+  rotations, and the cost gets close to `2n` (n `pb` then n `pa`). The bound
+  remains O(n²) in the worst case.
+- **Medium disorder (0.2 to 0.5)**: selection sort would do too many rotations,
+  but the disorder is not maximal. Chunks offer a good trade-off in O(n√n).
+- **High disorder (≥ 0.5)**: radix sort always costs at most `2n⌈log₂ n⌉`
+  operations, whatever the disorder. It is the safest method when the stack is
+  heavily shuffled.
 
-**Complexité de l'aiguillage** : O(n²) en temps pour le calcul du désordre
-(sans aucune opération push_swap), O(1) en espace ; la complexité en
-opérations est celle de la méthode choisie.
+**Complexity of the dispatch**: O(n²) time for computing the disorder (without
+any push_swap operation), O(1) space; the complexity in operations is that of
+the chosen method.
 
-**Cas particuliers** :
+**Special cases**:
 
-- pile déjà triée : 0 opération (le bench s'affiche quand même) ;
-- un seul nombre : 0 paire, donc un désordre de 0 et 0 opération ;
-- options sans nombre (`./push_swap --bench`) : rien n'est affiché.
+- already sorted stack: 0 operations (the benchmark is still displayed);
+- a single number: 0 pairs, so a disorder of 0 and 0 operations;
+- options without numbers (`./push_swap --bench`): nothing is displayed.
 
+## Performance targets
 
-## Performances visées
+| Size | Pass | Good | Excellent |
+|------|------|------|-----------|
+| 100 random numbers | < 2000 | < 1500 | < 700 |
+| 500 random numbers | < 12000 | < 8000 | < 5500 |
 
-| Taille | Passable | Bon | Excellent |
-|--------|----------|-----|-----------|
-| 100 nombres aléatoires | < 2000 | < 1500 | < 700 |
-| 500 nombres aléatoires | < 12000 | < 8000 | < 5500 |
+*Measured results (number of operations):*
 
-*Résultats mesurés :*
-
-| Resultat | 3 nombres | 5 nombres | 100 nombres | 500 nombres |
-|-----------|-------------|-------------|-------------|-------------|
+| Result | 3 numbers | 5 numbers | 100 numbers | 500 numbers |
+|--------|-----------|-----------|-------------|-------------|
 | `Min:` | 1 | 1 | 629 | 5618 |
 | `Max:` | 2 | 10 | 1084 | 6784 |
 | `Avg:` | 1 | 8 | 952 | 6307 |
 
-## Structure du projet
+## Project structure
 
 ```
 .
 ├── Makefile
 ├── libft/
 ├── push_swap.h
-└── *.c      # parsing, opérations, désordre, rangs, stratégies
+└── *.c      # parsing, operations, disorder, ranks, strategies
 ```
 
 ## Contributions
 
-| Membre | Contributions |
+| Member | Contributions |
 |--------|---------------|
-| nhussene | *rank.c, sort_simple.c, sort_complex.c, push_swap_utils, ainsi que la verification et la relecture des scripts fait par vsimonpi. Norminette ainsi que les tests ont princpalement etait fait par moi* |
-| vsimonpi | les 11 opérations (swap.c, push.c, rotate.c, rev_rotate.c), le parsing et la gestion des erreurs (errors.c, options.c, check.c, parse.c), disorder.c, sort_medium.c, bench.c.
+| nhussene | `rank.c`, `sort_simple.c`, `sort_complex.c`, `push_swap_utils`, as well as the checking and proofreading of the scripts written by vsimonpi. Norminette compliance and testing were mainly done by nhussene. |
+| vsimonpi | The 11 operations (`swap.c`, `push.c`, `rotate.c`, `rev_rotate.c`), parsing and error handling (`errors.c`, `options.c`, `check.c`, `parse.c`), `disorder.c`, `sort_medium.c`, `bench.c`. |
+
 ## Resources
 
-- Sujet du projet push_swap (cursus 42)
-- Notation grand O et complexité algorithmique
-- Tri par sélection, tri radix (LSD), tri par blocs (chunks)
-- Comptage des inversions d'un tableau
+- push_swap project subject
+- Selection sort, radix sort (LSD), chunk-based sorting
+- Bitwise operations
 
-**Utilisation de l'IA** :
-l'IA a servi à relire notre code et à signaler des erreurs de logique et des cas
-limites (lectures hors tableau, conditions de boucle, rangs), à expliquer les
-opérations bit à bit du radix, à proposer des jeux de tests (main de test,
-permutations) et à rédiger ce README. Le code des algorithmes a été écrit,
-testé et est compris par les deux membres du groupe.
+**Use of AI**: AI was used to review our code and point out logic errors and
+edge cases (out-of-bounds reads, loop conditions, ranks), to explain the
+bitwise operations of the radix sort, to suggest test sets (test main,
+permutations), and to write this README. The code of the algorithms was
+written and tested by us, and is understood by both members of the group.
