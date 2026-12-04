@@ -6,7 +6,7 @@
 /*   By: nhussene <nhussene@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 12:04:57 by vsimonpi          #+#    #+#             */
-/*   Updated: 2026/12/03 13:30:34 by nhussene         ###   ########.fr       */
+/*   Updated: 2026/12/04 10:56:48 by nhussene         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,5 @@ int	sort_medium(t_ps *ps)
 		return (1);
 	push_chunks(ps);
 	bring_back(ps);
-	set_sign(ps, STRAT_MEDIUM);
 	return (1);
 }
